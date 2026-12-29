@@ -15,13 +15,12 @@ Makes Dome Keeper cute. Still new, so expect a rough edge here and there.
 [*] Beastmaster: forest princess, bear, princess, ice cream
 [/list]
 [*] Every enemy is a cute animal: puppies, foxes, bears, bumblebees, unicorns, a crowned elephant and more
-[*] Silly enemies, a switch that is off at first: ninja turtles, sparky mice, grinning aliens and plumbers instead
 [*] The laser throws confetti
 [*] Purple world and menus
 [/list]
 
 [h1]Settings[/h1]
-Options > Cute switches the rock themes, purple colours, flowers, treasures, enemies, silly enemies and confetti on or off, also in the middle of a run. Everyone in a co-op game chooses for themselves.
+Options > Cute switches the rock themes, purple colours, flowers, treasures, enemies and confetti on or off, also in the middle of a run. Everyone in a co-op game chooses for themselves.
 
 [h1]Good to know[/h1]
 [list]
