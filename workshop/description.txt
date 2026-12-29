@@ -1,0 +1,24 @@
+Makes Dome Keeper cute. An early test version, so expect rough edges.
+
+[b]Works on its own. No other mods needed.[/b]
+
+[h1]What changes[/h1]
+[list]
+[*] A theme for every layer of rock: meadow, strawberry cake, candy shop, under the sea, night sky and chocolate
+[*] Iron is gold, water is diamonds and cobalt is hearts
+[*] Cave plants are colourful flowers
+[*] A princess dress for the engineer, in four colours: pick it with the other outfits
+[*] Walkers are puppies
+[*] The laser throws confetti
+[*] Purple world and menus
+[/list]
+
+[h1]Good to know[/h1]
+[list]
+[*] Dome Keeper 5 currently loads mods only on its staging version: right-click the game in Steam > Properties > Betas > staging
+[*] In online co-op every player needs the same mods and versions enabled
+[*] Turn this mod off to play Prestige
+[*] Visual only: it changes no game rules
+[*] The dress may have to be picked again each time you start the game
+[*] Not changed yet: other enemies, other weapons, and upgrade icons that show ore
+[/list]
