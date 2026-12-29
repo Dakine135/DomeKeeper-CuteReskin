@@ -22,3 +22,5 @@ Makes Dome Keeper cute. An early test version, so expect rough edges.
 [*] The dress may have to be picked again each time you start the game
 [*] Not changed yet: other enemies, other weapons, and upgrade icons that show ore
 [/list]
+
+Source code: [url=https://github.com/Dakine135/DomeKeeper-CuteReskin]GitHub[/url]
