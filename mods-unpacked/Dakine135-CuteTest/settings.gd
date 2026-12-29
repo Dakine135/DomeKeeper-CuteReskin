@@ -2,12 +2,14 @@ extends RefCounted
 # The on/off switches, kept on this computer only, and their page in the game's options.
 
 const FILE := "user://cute_reskin.cfg"
+const OFF_AT_FIRST := ["silly"]
 const SWITCHES := [ # name, label, explanation
 	["rocks", "Themed rock layers", "Meadow, cake, candy, sea, night sky and chocolate"],
 	["purple", "Purple colors", "The world and the menus in purple"],
 	["flowers", "Flowers", "Cave plants bloom in many colors"],
 	["gems", "Gold, diamonds and hearts", "Instead of iron, water and cobalt"],
-	["enemies", "Cute enemies", "Walkers are puppies"],
+	["enemies", "Cute enemies", "Puppies, foxes, unicorns and other animals"],
+	["silly", "Silly enemies", "Ninja turtles, sparky mice, grinning aliens and plumbers instead"],
 	["confetti", "Laser confetti", "Instead of sparks"],
 ]
 
@@ -18,9 +20,9 @@ var _on := {}
 
 func _init() -> void:
 	var file := ConfigFile.new()
-	file.load(FILE) # none yet: everything is on
+	file.load(FILE) # none yet: everything is on, except the silly enemies
 	for switch in SWITCHES:
-		_on[switch[0]] = bool(file.get_value("show", switch[0], true))
+		_on[switch[0]] = bool(file.get_value("show", switch[0], switch[0] not in OFF_AT_FIRST))
 
 
 func is_on(name: String) -> bool:

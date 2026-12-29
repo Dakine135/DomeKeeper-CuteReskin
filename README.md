@@ -14,14 +14,17 @@ A Dome Keeper 5 mod that makes the game cute. Still new, so expect a rough edge 
   - Assessor: fairy, bunny, princess, cupcake
   - Infiltrator: magical girl, kitty, princess, strawberry
   - Beastmaster: forest princess, bear, princess, ice cream
-- Walkers are puppies
+- Every enemy is a cute animal: puppies, foxes, bears, bumblebees, unicorns, a crowned elephant and more
+- Silly enemies, a switch that is off at first: ninja turtles, sparky mice, grinning aliens and plumbers instead
 - The laser throws confetti
 - Purple world and menus
-- **Options > Cute** switches the rock themes, purple colours, flowers, treasures, enemies and confetti on or off, also in the middle of a run
+- **Options > Cute** switches the rock themes, purple colours, flowers, treasures, enemies, silly enemies and confetti on or off, also in the middle of a run
 
-Works on its own; no other mods needed. Visual only: it changes no game rules, replaces no game scripts and contains none of the game's art.
+Works on its own; no other mods needed. Visual only: it changes no game rules, replaces no game scripts and contains none of the game's art. All enemies are drawn for this mod; the silly ones are fan-made parodies, not connected with the owners of the characters they poke fun at.
 
-![Puppies at the dome](screenshots/above-ground.png)
+![The cute enemies](screenshots/enemies-cute.png)
+
+![The silly enemies](screenshots/enemies-silly.png)
 
 ![The new outfits](screenshots/outfits.png)
 
@@ -45,7 +48,7 @@ Turn this mod off to play Prestige.
 ## Known limits
 
 - An outfit may have to be picked again each time you start the game.
-- Not changed yet: other enemies, other weapons, and upgrade icons that show ore.
+- Not changed yet: other weapons and upgrade icons that show ore.
 
 ## Change it
 
@@ -57,7 +60,7 @@ The code is in `mods-unpacked/Dakine135-CuteTest`:
 - `princess.gd`: the engineer's dress
 - `outfits.gd`: the other keepers' outfits, put together from shared heads, hats and bodies
 - `settings.gd`: the switches and their page in the options
-- `puppy.gd`, `puppy.png`: the puppies, drawn by `art/draw_puppy.py`
+- `monsters.gd`, `monsters/`: the enemies. The pictures are drawn by `art/monsters.py`, with the animals in `art/cute.py`, the silly ones in `art/silly.py` and the puppy from `art/draw_puppy.py`
 - `confetti.gd`: laser confetti (`COLOURS`)
 - `pink.gd`: the purple world and menu colours
 

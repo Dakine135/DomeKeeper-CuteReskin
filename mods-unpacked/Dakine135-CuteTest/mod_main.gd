@@ -5,7 +5,7 @@ const FOLDER := "res://mods-unpacked/Dakine135-CuteTest/"
 const Paint := preload(FOLDER + "paint.gd")
 const Settings := preload(FOLDER + "settings.gd")
 const Pink := preload(FOLDER + "pink.gd")
-const Puppy := preload(FOLDER + "puppy.gd")
+const Monsters := preload(FOLDER + "monsters.gd")
 const Gems := preload(FOLDER + "gems.gd")
 const Flowers := preload(FOLDER + "flowers.gd")
 const Layers := preload(FOLDER + "layers.gd")
@@ -15,7 +15,7 @@ const Confetti := preload(FOLDER + "confetti.gd")
 
 var settings := Settings.new()
 var pink := Pink.new()
-var puppy := Puppy.new()
+var monsters := Monsters.new()
 var layers := Layers.new()
 
 
@@ -30,6 +30,7 @@ func _ready() -> void:
 		if settings.is_on(name):
 			Paint.show_group(name, true)
 	layers.switch(settings.is_on("rocks"))
+	monsters.look = _enemy_look()
 	settings.changed.connect(_on_changed)
 	get_tree().node_added.connect(_on_node_added)
 
@@ -43,16 +44,20 @@ func _on_changed(name: String, on: bool) -> void:
 			pink.switch(on)
 		"flowers", "gems":
 			Paint.show_group(name, on)
-		"enemies":
-			for walker in _all("res://content/monster/walker/Walker.gd"):
-				if on:
-					puppy.dress(walker)
-				else:
-					puppy.undress(walker)
+		"enemies", "silly":
+			if monsters.look != _enemy_look():
+				monsters.look = _enemy_look()
+				for node in get_tree().root.find_children("*", "Node2D", true, false):
+					if monsters.knows(node):
+						monsters.dress(node)
 		"confetti":
 			for laser in _all("res://content/weapons/laser/laser_variations/visual_laser.gd"):
 				if laser.has_node("Confetti"):
 					laser.get_node("Confetti").switch(on)
+
+
+func _enemy_look() -> String:
+	return "silly" if settings.is_on("silly") else "cute" if settings.is_on("enemies") else ""
 
 
 func _all(script: String) -> Array:
@@ -62,6 +67,9 @@ func _all(script: String) -> Array:
 
 # Runs before the node's own _ready.
 func _on_node_added(node: Node) -> void:
+	if monsters.knows(node):
+		monsters.dress(node)
+		return
 	var script: Script = node.get_script()
 	if not script:
 		return
@@ -70,9 +78,6 @@ func _on_node_added(node: Node) -> void:
 			settings.add_page(node)
 		"res://stages/loadout/KeeperChoice.gd":
 			_fit_in_room.call_deferred(node)
-		"res://content/monster/walker/Walker.gd":
-			if settings.is_on("enemies"):
-				puppy.dress(node)
 		"res://content/map/Map.gd":
 			node.map_ready.connect(layers.dress.bind(node))
 		"res://content/map/decorations/BorderDecoration.gd":
