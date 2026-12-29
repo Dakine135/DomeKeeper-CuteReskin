@@ -3,6 +3,7 @@ extends CPUParticles2D
 # The static part makes the outfit. The node is the glitter behind whoever wears it.
 
 const Paint := preload("res://mods-unpacked/Dakine135-CuteTest/paint.gd")
+const Outfits := preload("res://mods-unpacked/Dakine135-CuteTest/outfits.gd")
 const KEEPER := "keeper1"
 const SKIN := "skin6"
 const FRAME := Vector2i(17, 21)
@@ -58,16 +59,19 @@ static func add_outfit() -> void:
 		_keep(_icon(colour, true), "res://content/icons/loadout_%s-%s-color%d.png" % [KEEPER, SKIN, colour])
 	_keep(_icon(0, false), "res://content/icons/loadout_%s-%s.png" % [KEEPER, SKIN])
 	# Offered in the menu, but never written to the save game: without the mod there is no such outfit.
+	Outfits.add_all()
 	GameWorld.unlocks.updated.connect(_offer)
 	_offer()
 
 
 static func _offer() -> void:
 	var skins: Dictionary = GameWorld.unlocks.data.get("unlockedSkins", {}).duplicate(true)
-	var own: Array = skins.get(KEEPER, [])
-	if not own.has(SKIN):
-		own.append(SKIN)
-	skins[KEEPER] = own
+	for keeper in [KEEPER] + Outfits.OUTFITS.keys():
+		var own: Array = skins.get(keeper, [])
+		for skin in [SKIN] if keeper == KEEPER else Outfits.skins(keeper):
+			if not own.has(skin):
+				own.append(skin)
+		skins[keeper] = own
 	GameWorld.unlocks.data["unlockedSkins"] = skins
 
 

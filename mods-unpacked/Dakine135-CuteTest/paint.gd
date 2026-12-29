@@ -29,9 +29,11 @@ const COLOURS := {
 	"brown": "7d4320",
 	# the princess
 	"skin": "ffe0c8", "eye": "432546", "hair": "5b3020",
+	# the bear and the ice cream cone
+	"fur": "d9a05f",
 }
 
-static var _kept := [] # a changed picture stays changed only while it is loaded
+static var _pictures := {} # by group and path: the texture, the game's picture and ours
 
 
 # The colour to paint with so that the game shows the named colour.
@@ -57,11 +59,17 @@ static func picture(path: String) -> Image:
 	return image
 
 
-# Changes the picture in place, so everything in the game that uses it changes too.
-static func replace(path: String, image: Image) -> void:
-	var texture: Texture2D = load(path)
-	_kept.append(texture)
-	RenderingServer.texture_replace(texture.get_rid(), RenderingServer.texture_2d_create(image))
+# Keeps our version of a picture ready, until show_group.
+static func replace(group: String, path: String, image: Image) -> void:
+	if not _pictures.has(group):
+		_pictures[group] = {}
+	_pictures[group][path] = [load(path), picture(path), image]
+
+
+# Changes the pictures in place, so everything in the game that uses them changes too.
+static func show_group(group: String, ours: bool) -> void:
+	for entry in _pictures.get(group, {}).values():
+		RenderingServer.texture_replace(entry[0].get_rid(), RenderingServer.texture_2d_create(entry[2 if ours else 1]))
 
 
 # Paints rows of letters; inks gives the colour of each letter. Other letters stay clear.

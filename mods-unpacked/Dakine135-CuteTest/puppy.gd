@@ -26,13 +26,28 @@ var _material: ShaderMaterial
 
 func dress(walker: Node) -> void:
 	var sprite: AnimatedSprite2D = walker.get_node("Sprite2D")
+	if sprite.has_meta("cute_plain"):
+		return
 	if not _frames:
 		_build(sprite.sprite_frames)
+	sprite.set_meta("cute_plain", [sprite.sprite_frames, sprite.material])
+	_change(sprite, _frames, _material)
+
+
+func undress(walker: Node) -> void:
+	var sprite: AnimatedSprite2D = walker.get_node("Sprite2D")
+	if sprite.has_meta("cute_plain"):
+		var plain: Array = sprite.get_meta("cute_plain")
+		sprite.remove_meta("cute_plain")
+		_change(sprite, plain[0], plain[1])
+
+
+func _change(sprite: AnimatedSprite2D, frames: SpriteFrames, material: Material) -> void:
 	var animation := sprite.animation
 	var frame := sprite.frame
 	var playing := sprite.is_playing()
-	sprite.sprite_frames = _frames
-	sprite.material = _material
+	sprite.sprite_frames = frames
+	sprite.material = material
 	sprite.animation = animation
 	if playing:
 		sprite.play(animation)

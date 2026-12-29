@@ -4,26 +4,30 @@ extends RefCounted
 const Paint := preload("res://mods-unpacked/Dakine135-CuteTest/paint.gd")
 const PALETTES := "res://systems/style/palettes/"
 
-var _kept := [] # a replaced resource lasts only while something holds it
+var _palettes := {} # by path: the game's colours and the purple ones, both with our extra colours
 
 
-func recolour_palettes() -> void:
+func prepare() -> void:
 	for file in DirAccess.get_files_at(PALETTES):
 		file = file.trim_suffix(".import")
 		if not file.begins_with("palette_") or not file.ends_with(".png"):
 			continue
-		var image: Image = load(PALETTES + file).get_image()
-		if image.is_compressed():
-			image.decompress()
-		image.convert(Image.FORMAT_RGBA8)
+		var plain: Image = Paint.picture(PALETTES + file)
+		var image: Image = plain.duplicate()
 		# Each colour is a 10x10 square.
 		for y in range(0, image.get_height(), 10):
 			for x in range(0, image.get_width(), 10):
 				image.fill_rect(Rect2i(x, y, 10, 10), cute(image.get_pixel(x + 5, y + 5)))
 		Paint.fill_slots(image)
-		var texture := ImageTexture.create_from_image(image)
-		texture.take_over_path(PALETTES + file)
-		_kept.append(texture)
+		Paint.fill_slots(plain)
+		_palettes[PALETTES + file] = [plain, image, null]
+
+
+func switch(on: bool) -> void:
+	for path in _palettes:
+		var texture := ImageTexture.create_from_image(_palettes[path][1 if on else 0])
+		texture.take_over_path(path)
+		_palettes[path][2] = texture # lasts only while something holds it
 	Style.setPalette(Style.paletteId)
 
 

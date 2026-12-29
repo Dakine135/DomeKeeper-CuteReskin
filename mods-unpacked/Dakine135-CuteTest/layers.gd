@@ -135,6 +135,8 @@ var _shader: Shader
 var _behind: Shader
 var _layers: Image
 var _fade := 0.0
+var _plain := [] # the game's own: both materials, both shaders, the fading
+var _on := false
 
 
 # Which theme the rock at this place has.
@@ -142,7 +144,31 @@ static func theme_of(biome: int) -> int:
 	return 0 if biome <= 0 else 1 + (biome - 1) % (THEMES.size() - 1)
 
 
+func switch(on: bool) -> void:
+	_on = on
+	var map = Level.map
+	if not on:
+		_undress(map if is_instance_valid(map) else null)
+	elif is_instance_valid(map) and map.isMapReady():
+		dress(map)
+
+
+# The materials outlive the map, so this also counts for the next one.
+func _undress(map: Node) -> void:
+	if _plain.is_empty():
+		return
+	_plain[0].shader = _plain[2]
+	_plain[1].shader = _plain[3]
+	_plain[0].set_shader_parameter("grad_length", _plain[4])
+	if map:
+		_plain[1].set_shader_parameter("biome_color_map", map.biomeColorTexture)
+	_fade = 0.0
+	_plain = []
+
+
 func dress(map: Node) -> void:
+	if not _on:
+		return
 	var material: ShaderMaterial = map.fg_mat
 	if not _shader:
 		var code := material.shader.code
@@ -152,11 +178,14 @@ func dress(map: Node) -> void:
 		_shader = Shader.new()
 		_shader.code = code.replace(HEAD, HEAD + UNIFORMS).replace(SPOT, CODE.replace("SIZE", str(SIZE)) + SPOT)
 		_tiles = ImageTexture.create_from_image(paint_tiles())
+	var fade = material.get_shader_parameter("grad_length")
+	if _plain.is_empty():
+		_plain = [material, map.bg_mat, material.shader, map.bg_mat.shader, fade]
 	material.shader = _shader
 	# Unseen rock fades to black with depth. Let the plum last much longer.
 	# The material outlives the map, so do not stretch it again and again.
-	var fade = material.get_shader_parameter("grad_length")
 	if fade and not is_equal_approx(fade, _fade):
+		_plain[4] = fade
 		_fade = fade * 5.0
 		material.set_shader_parameter("grad_length", _fade)
 	var size: Vector2i = map.biomeColorImage.get_size()
@@ -245,7 +274,7 @@ static func _scatter(image: Image, left: int, rows: Array, colours: Dictionary, 
 # Crumbs in the colours of the rock they come from.
 func tint(particles: Node2D, property: String) -> void:
 	var map = Level.map
-	if not _layers or not is_instance_valid(map):
+	if not _on or not _layers or not is_instance_valid(map):
 		return
 	var theme: Dictionary = THEMES[theme_of(map.tileData.get_biomev(map.getTileCoord(particles.global_position)))]
 	var choices := [theme.body[0], theme.body[0], theme.top[0], theme.top[1]]

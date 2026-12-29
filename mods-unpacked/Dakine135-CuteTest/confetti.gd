@@ -3,6 +3,7 @@ extends CPUParticles2D
 
 const COLOURS := ["ff5fa2", "ffd84d", "6fd6ff", "8ee58a", "c79bff", "ffffff"]
 
+var on := true
 var _sparks: Node2D
 var _hit: Node2D
 
@@ -39,10 +40,15 @@ func _init() -> void:
 func _ready() -> void:
 	_sparks = get_parent().get_node("HitParticles")
 	_hit = get_parent().get_node("HitEffect")
-	_sparks.self_modulate.a = 0.0
+	switch(on)
+
+
+func switch(to: bool) -> void:
+	on = to
+	visible = on
+	_sparks.self_modulate.a = 0.0 if on else 1.0
 
 
 func _process(_delta: float) -> void:
 	position = _hit.position
-	if emitting != _sparks.emitting:
-		emitting = _sparks.emitting
+	emitting = on and _sparks.emitting

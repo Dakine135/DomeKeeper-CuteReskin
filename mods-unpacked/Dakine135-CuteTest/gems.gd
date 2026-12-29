@@ -27,7 +27,7 @@ static func inks(name: String) -> Dictionary:
 	return all
 
 
-static func replace_all(palette: Image) -> void:
+static func prepare(palette: Image) -> void:
 	_items()
 	_rock(palette)
 
@@ -56,7 +56,7 @@ static func _single(path: String, rows: Array, name: String, at := Vector2i.ZERO
 		return
 	var image := Image.create(old.get_width(), old.get_height(), false, Image.FORMAT_RGBA8)
 	Paint.stamp(image, rows, inks(name), at * scale, scale)
-	Paint.replace(path, image)
+	Paint.replace("gems", path, image)
 
 
 # A glint that runs over an item: 4 pictures each for cobalt, water and iron.
@@ -75,7 +75,7 @@ static func _shine(path: String) -> void:
 					var glint: bool = [false, x + y < 7, true, x + y > 9][step]
 					if glint and image.get_pixel(at.x + x, at.y + y).a > 0.0:
 						image.set_pixel(at.x + x, at.y + y, Paint.ink(kinds[row][1] + "0"))
-	Paint.replace(path, image)
+	Paint.replace("gems", path, image)
 
 
 static func _crumbs(path: String, name: String) -> void:
@@ -86,7 +86,7 @@ static func _crumbs(path: String, name: String) -> void:
 		for x in image.get_width():
 			if image.get_pixel(x, y).a > 0.0:
 				image.set_pixel(x, y, Paint.ink(name + str(1 + (x * 3 + y * 5) % 3)))
-	Paint.replace(path, image)
+	Paint.replace("gems", path, image)
 
 
 # The resources stuck in the rock. The sheet has 24x24 tiles: cobalt in rows 0-3, water in 4-7,
@@ -106,7 +106,7 @@ static func _rock(palette: Image) -> void:
 				_restamp(sheet, tile, [[8, GEM9], [6, GEM7], [0, GEM5]], "gem")
 			else:
 				_gild(sheet, tile, palette)
-	Paint.replace(SHEET, sheet)
+	Paint.replace("gems", SHEET, sheet)
 
 
 # Puts a new picture where each lump was, by the lump's size.

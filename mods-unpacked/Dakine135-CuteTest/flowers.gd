@@ -39,13 +39,13 @@ static func _colour(name: String) -> Color:
 	return Color(Paint.COLOURS[name])
 
 
-static func replace_all() -> void:
+static func prepare() -> void:
 	for kind in SHEETS:
 		for file in SHEETS[kind]:
 			var path := FOLDER + "%s/%s.png" % [kind, file]
 			var old := Paint.picture(path)
 			if old and old.get_width() % int(SHEETS[kind][file]) == 0:
-				Paint.replace(path, _grow(old, SHEETS[kind][file], kind, file))
+				Paint.replace("flowers", path, _grow(old, SHEETS[kind][file], kind, file))
 
 
 static func _grow(old: Image, count: int, kind: String, file: String) -> Image:
